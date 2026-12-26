@@ -1,5 +1,5 @@
 // Guarda tudo no celular e envia quando há sinal. Nada sai da fila antes de o servidor confirmar.
-const VERSAO='1.0.0',SERVIDOR_FIXO='';
+const VERSAO='1.0.1',SERVIDOR_FIXO='';
 const B=(()=>{
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),
  urlOk=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)||LOCAL&&/^http:\/\/(localhost|127\.0\.0\.1):\d+\/exec$/.test(u),

@@ -18,7 +18,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();B.instala=e});addE
  try{await B.abre()}catch(e){console.error(e);return mostra('Este navegador não deixou guardar dados no celular. Abra no Chrome, fora da guia anônima.')}
  if(B.ses&&B.base)abre();else mostra();
  if(!('serviceWorker'in navigator))return;
- const r=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}),tinha=!!navigator.serviceWorker.controller;let trocando=0;
+ const tinha=!!navigator.serviceWorker.controller;let r,trocando=0;try{r=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})}catch(e){console.warn(e);r=await navigator.serviceWorker.getRegistration();if(!r)return} // tenta de novo na próxima abertura
  const tem=()=>faixa('Nova versão disponível.',()=>{trocando=1;r.waiting?.postMessage('assumir')}),olha=w=>w?.addEventListener('statechange',()=>{if(w.state=='installed'&&navigator.serviceWorker.controller)tem()});
  if(r.waiting&&tinha)tem();olha(r.installing);r.addEventListener('updatefound',()=>olha(r.installing));
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(trocando)location.reload()});
