@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>App de campo Idenge</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#15120f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Campo Idenge">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head><body><div class="palco">
+<div id="aviso" role="status"></div>
+<form id="entrar" hidden><img src="logo.webp" alt="Idenge"><h1>App de campo</h1><p id="eS">Entre com o usuário e o PIN que você recebeu.</p>
+<label id="eL" hidden>Endereço do servidor<input class="cx" id="eU" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec"></label>
+<label>Usuário<input class="cx" id="eN" autocomplete="username" autocapitalize="words" required></label>
+<label>PIN<input class="cx" id="eP" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" required></label>
+<div id="eE" role="alert"></div><button class="go" id="eB">Entrar</button><p class="nota" id="eV"></p></form>
+<div id="app" hidden><header class="topo" id="topo"></header><main id="tela"></main><footer class="pe" id="pe"></footer><nav class="tab" id="tab"></nav></div></div>
+<script src="base.js"></script><script src="app.js"></script><script src="inicio.js"></script>
+</body></html>
